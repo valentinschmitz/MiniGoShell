@@ -6,8 +6,14 @@ import (
 	"github.com/fatih/color"
 )
 
-func Ls_Command() int {
-	list, err := os.ReadDir("./")
+func Ls_Command(command []string) int {
+	dir := "./"
+
+	if len(command) > 1 {
+		dir = command[1]
+	}
+
+	list, err := os.ReadDir(dir)
 
 	if err != nil {
 		color.Red("Error: %v", err)

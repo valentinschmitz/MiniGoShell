@@ -2,27 +2,31 @@ package main
 
 import (
 	"MiniGoShell/commands"
-	"fmt"
+	"bufio"
 	"os"
 	"os/user"
+	"strings"
 
 	"github.com/fatih/color"
 )
 
-func check_command(input *string, last_exit_code *int) int {
-	if *input == "quit" || *input == "exit" {
+func check_command(command []string, last_exit_code *int) int {
+	if len(command) == 0 {
+		return 0
+	}
+	if command[0] == "quit" || command[0] == "exit" {
 		commands.Quit_Command()
 	}
-	if *input == "$?" {
+	if command[0] == "$?" {
 		commands.Get_Exit_Code(last_exit_code)
 	}
-	if *input == "ls" {
-		return commands.Ls_Command()
+	if command[0] == "ls" {
+		return commands.Ls_Command(command)
 	}
-	if *input == "clear" {
+	if command[0] == "clear" {
 		return commands.Clear_Command()
 	}
-	if *input == "help" {
+	if command[0] == "help" {
 		return commands.Help_Command()
 	}
 	return 84
@@ -41,13 +45,20 @@ func print_prefix() {
 }
 
 func main() {
-	var input string = ""
-	var last_exit_code int = 0
+	var command []string
+	input := ""
+	last_exit_code := 0
 
+	scanner := bufio.NewScanner(os.Stdin)
 	whileLoop := true
 	for whileLoop {
 		print_prefix()
-		fmt.Scan(&input)
-		last_exit_code = check_command(&input, &last_exit_code)
+		if !scanner.Scan() {
+			break
+		}
+		input = scanner.Text()
+		command = strings.Fields(input)
+		last_exit_code = check_command(command, &last_exit_code)
+		command = nil
 	}
 }
