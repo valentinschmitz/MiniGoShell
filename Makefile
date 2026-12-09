@@ -1,6 +1,11 @@
 BINARY_NAME=MiniGoShell
 
-all: build
+CONTENTS_FOLDER=contents
+
+all: help
+
+help:
+	cat $(CONTENTS_FOLDER)/help
 
 build:
 	go build -o $(BINARY_NAME) .
@@ -8,7 +13,7 @@ build:
 run: build
 	./$(BINARY_NAME)
 
-leaks: build
+leaks-macos: build
 	leaks -atExit -- ./$(BINARY_NAME)
 
 clean:

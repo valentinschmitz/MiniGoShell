@@ -1,0 +1,8 @@
+
+                           MiniGoShell
+                    Welcome in the help text !
+
+Go:
+    make build           // To build the app
+    make run             // To start the app (it's the same as ./MiniGoShell)
+    make leaks-macos     // To start the app, but with the leaks command of MacOS
