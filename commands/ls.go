@@ -1,6 +1,7 @@
 package commands
 
 import (
+	"MiniGoShell/lib"
 	"os"
 
 	"github.com/fatih/color"
@@ -16,7 +17,7 @@ func Ls_Command(command []string) int {
 	list, err := os.ReadDir(dir)
 
 	if err != nil {
-		color.Red("Error: %v", err)
+		lib.Print().Error("Error: %v", err)
 		return 84
 	}
 

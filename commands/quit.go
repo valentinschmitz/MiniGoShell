@@ -1,12 +1,11 @@
 package commands
 
 import (
+	"MiniGoShell/lib"
 	"os"
-
-	"github.com/fatih/color"
 )
 
 func Quit_Command() {
-	color.Green("Bye ! Bye !")
+	lib.Print().Success("Bye ! Bye !")
 	os.Exit(0)
 }
