@@ -7,6 +7,6 @@ import (
 )
 
 func Quit_Command() {
-	color.Red("Bye ! Bye !")
+	color.Green("Bye ! Bye !")
 	os.Exit(0)
 }
